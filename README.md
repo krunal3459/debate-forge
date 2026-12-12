@@ -14,29 +14,42 @@ DebateForge is a full-stack web application that helps users train their rhetori
 - **Medium:** clear, balanced counterarguments that point out structural flaws.
 - **Hard:** advanced rhetoric that aggressively counters your logic and exploits gaps in your reasoning.
 
-### 3. Argument Quality Analysis (Google Gemini API)
+### 3. AI Personas
+- Choose the opponent's style: **Calm Philosopher**, **Aggressive Lawyer**, or **Sarcastic Skeptic**.
+
+### 4. Steel Man Mode
+- An optional toggle. Before the AI counters you, it restates your argument in its strongest, most charitable form, with a short summary, so you can see what your best case looks like.
+
+### 5. Argument Quality Analysis (Google Gemini API)
 - Every submitted argument is evaluated in real time.
 - Detects and tracks logical fallacies such as strawman, slippery slope, false dichotomy, and circular reasoning.
 - Grades each argument on **Strength**, **Clarity**, and **Evidence Usage** (1–10 each).
 - Returns constructive feedback on how to improve.
 
-### 4. API Usage Limits
+### 6. API Usage Limits
 - To control API costs, real Gemini usage is limited to **20 Gemini API calls per hour**.
 - A normal debate turn uses 2 Gemini calls; the final turn uses 3, because it also generates the post-debate report.
 - Mock/fallback responses do not count toward the quota.
 - Call timestamps are stored in a persistent database log, so the limit survives server restarts.
 
-### 5. Fallacy Tracker Dashboard
+### 7. Fallacy Tracker Dashboard
 - **Fallacy Frequency:** bar chart (Recharts) of the types of fallacies flagged.
 - **Score Progression:** line chart of how your scores change across sessions.
 - **Balance Profile:** radar chart comparing your average strength, clarity, and evidence scores.
+
+### 8. Interactive Argument Graph (D3.js)
+- Each debate is visualized as an interactive graph of rounds, showing how your arguments and the AI's counterarguments connect. Click a node to inspect it.
+
+### 9. Devil's Advocate Replay
+- Replay any finished debate with the sides switched: you now defend the stance the AI held, and the AI defends yours.
+- The AI remembers the original debate and can quote your earlier arguments back at you ("Earlier you argued X. Now defend against it.").
 
 ## Tech Stack
 
 | Layer | Technologies |
 |-------|--------------|
 | Backend | FastAPI (Python), async SQLAlchemy 2.0, SQLite (development), python-jose, passlib (bcrypt) |
-| Frontend | React, Vite, TailwindCSS (dark glassmorphism theme), Zustand, Recharts, Lucide Icons |
+| Frontend | React, Vite, TailwindCSS (dark glassmorphism theme), Zustand, D3.js, Recharts, Lucide Icons |
 | AI | Google Gemini API with structured JSON schema outputs |
 
 **Mock fallback mode:** if no API key is provided, the backend automatically returns simulated feedback, so you can try every feature without a key.
