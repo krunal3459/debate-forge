@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans antialiased overflow-x-hidden;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-900/50;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-700/50 rounded-full hover:bg-slate-600/50 transition-colors;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  @apply bg-slate-900/60 backdrop-blur-md border border-slate-800/80 shadow-xl shadow-black/10;
+}
+
+.glass-card {
+  @apply bg-slate-900/40 hover:bg-slate-900/60 backdrop-blur-sm border border-slate-800/60 hover:border-slate-700/80 transition-all duration-300 shadow-md hover:shadow-lg rounded-2xl;
+}
+
+.glass-input {
+  @apply w-full bg-slate-950/50 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-slate-100 rounded-xl px-4 py-3 outline-none transition-all duration-200 placeholder:text-slate-600;
+}
+
+.auth-input {
+  @apply pl-12 pr-4;
+}
+
+.auth-input-icon {
+  @apply pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500;
+}
+
+/* Premium Animations */
+@keyframes pulse-border {
+  0%, 100% { border-color: rgba(99, 102, 241, 0.4); }
+  50% { border-color: rgba(168, 85, 247, 0.8); }
+}
+
+.animate-pulse-border {
+  animation: pulse-border 3s infinite;
+}
+
+/* Message Bubble Gradients */
+.bubble-user {
+  @apply bg-indigo-600/90 text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-[85%] shadow-md;
+}
+
+.bubble-ai {
+  @apply bg-slate-800/90 border border-slate-700/50 text-slate-100 rounded-2xl rounded-tl-none px-4 py-3 max-w-[85%] shadow-md;
+}
+
+/* Custom Gradient Text */
+.gradient-text {
+  @apply bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent font-extrabold;
+}
+
+.gradient-bg {
+  @apply bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white;
+}
+
+/* Score badge indicators */
+.score-badge-green {
+  @apply bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-2.5 py-1 rounded-full text-xs font-semibold;
+}
+.score-badge-yellow {
+  @apply bg-amber-500/10 border border-amber-500/30 text-amber-400 px-2.5 py-1 rounded-full text-xs font-semibold;
+}
+.score-badge-red {
+  @apply bg-rose-500/10 border border-rose-500/30 text-rose-400 px-2.5 py-1 rounded-full text-xs font-semibold;
+}
